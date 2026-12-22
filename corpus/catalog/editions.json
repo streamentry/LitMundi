@@ -11877,5 +11877,110 @@
       "human_contributors": [],
       "notes": "Generated and revised directly from the cited original-language source using AI. No human creative translator/editor or independent human literary approval is recorded. The assessment record discloses its model, method and limitations."
     }
+  },
+  {
+    "id": "collodi-pinocchio-it-bemporad-1902",
+    "work_id": "collodi-le-avventure-di-pinocchio",
+    "language": "it",
+    "title": "Le avventure di Pinocchio",
+    "kind": "source",
+    "status": "published",
+    "label": "Le avventure di Pinocchio · Italian, Bemporad 1902 (Project Gutenberg #52484)",
+    "content_path": "corpus/segments/collodi-le-avventure-di-pinocchio/collodi-pinocchio-it-bemporad-1902.json",
+    "source_edition_id": null,
+    "legacy_slugs": [],
+    "provenance": {
+      "citation": "Carlo Collodi, Le avventure di Pinocchio: Storia di un burattino, nuova edizione illustrata da Carlo Chiostri (Firenze: R. Bemporad & Figlio, 1902). Electronic transcription: Project Gutenberg #52484. The book first appeared in 1883 after serialisation from 1881.",
+      "catalog_url": "https://www.gutenberg.org/ebooks/52484",
+      "text_url": "https://www.gutenberg.org/cache/epub/52484/pg52484.txt",
+      "retrieved_at": "2026-11-07",
+      "source_witness": "Project Gutenberg #52484 plain-text transcription of the 1902 Bemporad edition, 36 chapters, 1827 canonical units. No claim of a newly inspected facsimile."
+    },
+    "rights": {
+      "status": "public_domain_assessed",
+      "license": "Public Domain (underlying Carlo Collodi text)",
+      "basis": "Assessed 2026-11-07: Collodi died in 1890, so life-plus-70 (Italy, EU) and life-plus-50 (Vietnam) terms have long expired, and the 1883 book and 1902 witness are pre-1931 for US purposes. Only the underlying text is reused, without Gutenberg packaging or the Chiostri illustrations. Not a worldwide legal guarantee.",
+      "jurisdictions_assessed": [
+        "US",
+        "IT",
+        "VN"
+      ],
+      "evidence_urls": [
+        "https://www.gutenberg.org/ebooks/52484",
+        "https://www.gutenberg.org/cache/epub/52484/pg52484.txt"
+      ]
+    },
+    "credits": {
+      "author": "Carlo Collodi",
+      "translator": null,
+      "editors": [],
+      "ai_assisted": true
+    },
+    "review": {
+      "status": "source_checked",
+      "reviewers": [],
+      "evidence_urls": [
+        "https://www.gutenberg.org/cache/epub/52484/pg52484.txt"
+      ],
+      "notes": "AI-assisted technical extraction of 1827 canonical units from the plain-text transcription. Not independent human certification."
+    }
+  },
+  {
+    "id": "collodi-pinocchio-vi-ai-2026",
+    "work_id": "collodi-le-avventure-di-pinocchio",
+    "language": "vi",
+    "title": "Những cuộc phiêu lưu của Pinocchio",
+    "kind": "translation",
+    "status": "draft",
+    "label": "Bản dịch tiếng Việt bằng AI · đánh giá AI v2 (bản nháp)",
+    "content_path": "corpus/segments/collodi-le-avventure-di-pinocchio/collodi-pinocchio-vi-ai-2026.json",
+    "source_edition_id": "collodi-pinocchio-it-bemporad-1902",
+    "legacy_slugs": [],
+    "provenance": {
+      "citation": "Complete direct AI-generated Vietnamese translation from the identified Italian transcription; no existing Vietnamese text or relay translation was used.",
+      "catalog_url": null,
+      "text_url": null,
+      "retrieved_at": "2026-11-07",
+      "source_witness": "collodi-pinocchio-it-bemporad-1902"
+    },
+    "rights": {
+      "status": "cleared",
+      "license": "CC-BY-4.0",
+      "basis": "AI-produced Vietnamese translation generated directly from the separately assessed Italian source text. Under the project AI-content policy, any applicable rights controlled by the publishing maintainer are offered under CC BY 4.0. No human authorship, exclusive copyright, new restriction on public-domain material or worldwide protection is asserted.",
+      "jurisdictions_assessed": [
+        "US",
+        "IT",
+        "VN"
+      ],
+      "evidence_urls": [
+        "https://github.com/streamentry/LitMundi/blob/main/docs/AI-CONTENT-POLICY.md",
+        "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+      ]
+    },
+    "credits": {
+      "author": "Carlo Collodi",
+      "translator": "Claude (AI translation)",
+      "editors": [],
+      "ai_assisted": true
+    },
+    "review": {
+      "status": "unreviewed",
+      "reviewers": [],
+      "ai_reviewers": [],
+      "rubric_id": "litmundi-literary-v2",
+      "record_paths": [],
+      "evidence_urls": [],
+      "notes": "Draft. No assessment has been recorded yet."
+    },
+    "publication_policy": "litmundi-literary-v2",
+    "generation": {
+      "kind": "ai_generated",
+      "tools": [
+        "Claude (AI translation by six parallel chapter-batch translators, then coordinator reconciliation)"
+      ],
+      "direct_from_original": true,
+      "human_contributors": [],
+      "notes": "Generated directly from the cited Italian source text using AI. No human creative translator or editor is recorded."
+    }
   }
 ]

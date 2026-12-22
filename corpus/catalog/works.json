@@ -1453,5 +1453,20 @@
       "notes": "Chosen for a complete, directly sourced and openly reusable Vietnamese edition. Existing Vietnamese translations, their quality and reader demand have not been comprehensively assessed; no absence or superiority claim is made."
     },
     "visibility": "public"
+  },
+  {
+    "id": "collodi-le-avventure-di-pinocchio",
+    "title": "Le avventure di Pinocchio",
+    "author": "Carlo Collodi",
+    "author_death_year": 1890,
+    "first_published_year": 1883,
+    "original_language": "it",
+    "genre": "novel",
+    "description": "A wooden puppet carved by Geppetto runs from school and home, meets cheats and friends, and slowly learns responsibility, in a comic and often harsh story told straight to children.",
+    "visibility": "public",
+    "translation_gap": {
+      "status": "unverified",
+      "notes": "Queue item 190. Existing Vietnamese versions, many of them adaptations, were not comprehensively audited; no absence or superiority claim is made."
+    }
   }
 ]
