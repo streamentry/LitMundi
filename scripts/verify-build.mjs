@@ -2,6 +2,7 @@ import {existsSync,readFileSync,readdirSync,statSync} from 'node:fs';
 import {join,relative,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {correctionContexts} from './lib/correction-context.mjs';
 import {alignedPassages,isPublicEdition,reviewCategory,editionTitle,preferredEdition} from './lib/reader-data.mjs';
 
 const base='/LitMundi/',origin='https://streamentry.github.io';
@@ -143,13 +144,15 @@ for(const edition of published){
     verifyComparison(raw,edition,source,rows);
     const segments=[...raw.matchAll(/<div\b([^>]*\bclass="segment"[^>]*)>\s*<p\b([^>]*)>([\s\S]*?)<\/p>/g)].map(match=>({attributes:attrs(match[1]),language:attrs(match[2]).lang,text:decode(match[3])}));
     assert.equal(segments.length,passages.length+sourcePassages.length,'Unexpected passage count: '+file);
+    const segmentById=new Map();
+    for(const segment of segments)if(!segmentById.has(segment.attributes.id))segmentById.set(segment.attributes.id,segment);
     for(const [id,text] of passages){
-      const segment=segments.find(item=>item.attributes.id===id);
+      const segment=segmentById.get(id);
       assert.ok(segment,'Canonical passage missing: '+id);assert.equal(segment.text,text,'Published text incomplete: '+id);
       assert.equal(segment.language,edition.language);assert.equal(segment.attributes['data-reading-segment'],id);
     }
     for(const [id,text] of sourcePassages){
-      const segment=segments.find(item=>item.attributes.id==='source-'+id);
+      const segment=segmentById.get('source-'+id);
       assert.ok(segment,'Parallel original passage missing: '+id);assert.equal(segment.text,text,'Parallel source differs from canonical text: '+id);
       assert.equal(segment.language,source.language);assert.equal(segment.attributes['data-reading-segment'],undefined,'Original must not double-count reading progress');
     }
@@ -208,9 +211,8 @@ for(const edition of published){
       assert.equal(metadata.aggregateRating,undefined,'AI assessment is not a reader rating');
     }
     const correctionLinks=[...html.matchAll(/href="(https:\/\/github\.com\/streamentry\/LitMundi\/issues\/new\?[^"]+)"/g)];
-    for(const [record,items] of [[edition,passages],...(source?[[source,sourcePassages]]:[])])for(const [id] of items)assert.ok(correctionLinks.some(match=>{
-      const body=new URL(match[1]).searchParams.get('body')??'';return body.includes('Edition ID: '+record.id+'\n')&&body.includes('Segment ID: '+id+'\n');
-    }),'Missing source/target passage correction context: '+record.id+' / '+id);
+    const covers=correctionContexts(correctionLinks.map(match=>match[1]));
+    for(const [record,items] of [[edition,passages],...(source?[[source,sourcePassages]]:[])])for(const [id] of items)assert.ok(covers(record.id,id),'Missing source/target passage correction context: '+record.id+' / '+id);
   }
   for(const format of ['json','txt','epub','tsv'])assert.ok(existsSync('dist/downloads/'+edition.id+'.'+format),'Published download missing: '+edition.id+'.'+format);
 }
