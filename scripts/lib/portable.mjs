@@ -83,13 +83,19 @@ export function plainText(bundle) {
   ].join('\n');
   return head+'\n\n'+Object.entries(segments).map(([id,text])=>'['+id+']\n'+text).join('\n\n')+'\n';
 }
+// Columns written on every passage row, so an excerpted row still says what it is,
+// whom to credit and under which licence. All other edition details are written
+// on the first passage row only; docs/PRESERVATION.md gives the reading rule.
+const TSV_EVERY_ROW=new Set(['work_id','edition_id','language','author','translator','review_status','license','passage_id','text','canonical_url']);
 export function tabSeparated(bundle) {
   const cell = value => String(value).replace(/\\/g,'\\\\').replace(/\t/g,'\\t').replace(/\r/g,'\\r').replace(/\n/g,'\\n');
   const {work,edition,source}=bundle;
   const fields=['work_id','edition_id','title','original_title','language','author','translator','editors','reviewers','ai_reviewers','review_status','publication_policy','ai_score','review_evidence','license','rights_basis','source_citation','source_url','content_sha256','passage_id','text','canonical_url','source_edition_id','source_canonical_url','source_catalog_url','edition_provenance'];
   const metadata=[work.id,edition.id,editionTitle(work,edition),work.title,edition.language,work.author,edition.credits.translator??'',edition.credits.editors.join('; '),edition.review.reviewers.join('; '),(edition.review.ai_reviewers??[]).join('; '),edition.review.status,edition.publication_policy??'',edition.review.score??'',edition.review.evidence_urls.join('; '),edition.rights.license??'No reuse permission granted',edition.rights.basis,source.citation,source.text_url??'',bundle.source_content_sha256];
   const references=[bundle.canonical_url,source.edition_id,source.canonical_url,source.catalog_url??'',edition.provenance.citation];
-  return fields.join('\t')+'\n'+Object.entries(bundle.segments).map(([id,text])=>[...metadata,id,text,...references].map(cell).join('\t')).join('\n')+'\n';
+  const row=([id,text],index)=>[...metadata,id,text,...references]
+    .map((value,column)=>index===0||TSV_EVERY_ROW.has(fields[column])?cell(value):'').join('\t');
+  return fields.join('\t')+'\n'+Object.entries(bundle.segments).map(row).join('\n')+'\n';
 }
 export function epub(bundle) {
   const {work,edition,segments,source}=bundle;

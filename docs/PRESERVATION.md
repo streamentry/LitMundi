@@ -28,7 +28,7 @@ The export creates `dist-archive/` and a deterministic `dist-archive.zip`. For i
 
 This is an **editorial snapshot**. It includes unpublished drafts and historical assessments for preservation and review. Inclusion does not imply a blanket license or satisfaction of the literary release gate; each edition's rights metadata controls lawful reuse. Portable publication exports and the restored reading site exclude drafts, withdrawn editions and demonstrations. AI-reviewed publications retain their policy, score, model/evidence references and AI disclosure in exported and restored formats. Read `rights-manifest.json` before reuse.
 
-Titles travel with each edition. Portable JSON and the rights manifest record `title` and `original_title`; TSV repeats those explicit metadata columns for each passage, so importers should read columns by their headers. TXT starts with the edition title, and EPUB uses it in its title metadata, headings and navigation while preserving the original title in source attribution. The canonical `work.title`, work/edition IDs and URLs are unchanged.
+Titles travel with each edition. Portable JSON and the rights manifest record `title` and `original_title`; TSV has the same columns, filled in on its first passage row, so importers should read columns by their headers. TXT starts with the edition title, and EPUB uses it in its title metadata, headings and navigation while preserving the original title in source attribution. The canonical `work.title`, work/edition IDs and URLs are unchanged.
 
 Portable JSON additionally records `canonical_url` and a `source` object with the
 exact source edition identity, bibliography, canonical reader URL, witness URL and
@@ -45,6 +45,17 @@ TSV keeps its existing columns and appends `canonical_url`, `source_edition_id`,
 `source_canonical_url`, `source_catalog_url` and `edition_provenance`. The existing
 `source_citation` now identifies the actual original bibliography, and `source_url`
 is a witness URL (or empty), never a bare edition identifier. Read columns by name.
+
+Every TSV row carries `work_id`, `edition_id`, `language`, `author`,
+`translator`, `review_status`, `license`, `passage_id`, `text` and
+`canonical_url`. The other columns describe the whole edition,
+so only the first passage row fills them in. On later rows, a blank cell in any
+column except `text` means "same as the first passage row"; if that cell is blank
+too, nothing is recorded. Before sorting, filtering, splitting or combining files,
+copy those values down within each file, because the first row holds the source,
+review evidence and rights basis. TSV files exported before this change (December 2026) repeat
+every value on every row, and the same rule reads them correctly. Column names,
+order and escaping are unchanged.
 
 The standalone restorer uses the edition title in HTML, TXT and the library index. For older archives without `edition.title`, it falls back to the original work title in its recorded language. Draft review packets display source and target titles and include their literal snapshots in the unfilled title-review template; a blank rationale is not evidence that a title has been assessed.
 
