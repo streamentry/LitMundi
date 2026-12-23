@@ -190,8 +190,8 @@ try{
     assert.equal(await page.evaluate(()=>localStorage.length),0,'Comparison mode must not create storage without opt-in');
     const cells=page.locator('.parallel-row').first().locator('.parallel-cell');
     for(const [record,cell] of [[source,cells.nth(0)],[edition,cells.nth(1)]]){
-      const link=await cell.locator('a[href*="/issues/new?"]').first().getAttribute('href'),body=new URL(link).searchParams.get('body');
-      assert.ok(body.includes('Edition ID: '+record.id+'\n'));
+      const link=await cell.locator('a[href*="/issues/new?"]').first().getAttribute('href'),query=new URL(link).searchParams;
+      assert.equal(query.get('edition'),record.id);
     }
     const ids=await page.locator('[id]').evaluateAll(nodes=>nodes.map(node=>node.id));assert.equal(ids.length,new Set(ids).size);
     assert.deepEqual(await page.locator('[data-reading-segment]').evaluateAll(nodes=>nodes.map(node=>node.dataset.readingSegment)),targetPassages.map(([id])=>id));

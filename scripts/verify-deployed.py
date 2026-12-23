@@ -296,10 +296,11 @@ def main():
                                 problems.append("Incorrect selected edition title in work navigation")
                         if category == "ai" and (metadata.get("creativeWorkStatus") != "AI-reviewed publication" or "translator" in metadata or "aggregateRating" in metadata):
                             problems.append("AI structured metadata implies an incorrect review or person/rating claim")
-                        correction_bodies = [parse_qs(urlparse(link).query).get("body", [""])[0] for link in re.findall(r'href="(https://github\.com/streamentry/LitMundi/issues/new\?[^"]+)"', decoded)]
+                        correction_queries = [parse_qs(urlparse(link).query) for link in re.findall(r'href="(https://github\.com/streamentry/LitMundi/issues/new\?[^"]+)"', decoded)]
+                        corrections = {(query["edition"][0], query["segment"][0]) for query in correction_queries if query.get("template") == ["translation-correction.yml"] and all(field in query for field in ("work", "edition", "segment"))}
                         for record in [edition, *([source] if source else [])]:
                             for identifier in texts[record["id"]]:
-                                if not any("Edition ID: " + record["id"] + "\n" in body and "Segment ID: " + identifier + "\n" in body for body in correction_bodies):
+                                if (record["id"], identifier) not in corrections:
                                     problems.append("Missing source/target correction identity " + record["id"] + " / " + identifier)
                         if edition["provenance"]["citation"] not in decoded or edition["rights"]["basis"] not in decoded:
                             problems.append("Source attribution or rights assessment missing")

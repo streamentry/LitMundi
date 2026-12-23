@@ -5,8 +5,8 @@
 CI notifies IndexNow after every deployment from `main`. No one needs to run anything.
 
 1. Before deploying, `scripts/indexnow-ci.mjs` compares the new build with the live site and
-   plans only the canonical pages that were added, changed or removed. Styling-only changes
-   are ignored.
+   plans only the canonical pages that were added, changed or removed. Styling-only changes and
+   changes to prefilled "report a problem" links are ignored.
 2. After a successful deployment, the `Notify IndexNow` job sends that plan. If nothing
    changed, it sends nothing.
 
