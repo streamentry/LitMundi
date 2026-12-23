@@ -50,24 +50,7 @@ export function passagesFor(edition: Edition): [string,string][] {
   if (!structure) throw new Error('Missing structure: '+edition.work_id);
   return structure.segment_ids.filter(key => key in data).map(key => [key,data[key]]);
 }
-export function issueUrl(workId: string, editionId: string, segment?: string): string {
-  const title = 'Text correction: '+workId+' / '+editionId+(segment?' / '+segment:'');
-  const body = [
-    '## Text identity',
-    'Work ID: '+workId,
-    'Edition ID: '+editionId,
-    'Segment ID: '+(segment??'(whole edition)'),
-    '',
-    '## Current reading and proposed correction',
-    '',
-    '## Evidence (cite primary source and bibliographic edition)',
-    '',
-    '## Notes on wording, style and implications',
-    '',
-    'Please do not paste unlicensed modern translations.'
-  ].join('\n');
-  return 'https://github.com/streamentry/LitMundi/issues/new?' + new URLSearchParams({title,body}).toString();
-}
+export {correctionUrl as issueUrl} from '../../scripts/lib/correction-context.mjs';
 
 const alignmentModules = import.meta.glob('../../corpus/alignments/*/*.json', {eager:true,import:'default'}) as Record<string,{links:{source:string[],target:string[]}[]}>;
 export function parallelFor(edition:Edition): {source:Edition,rows:{source:[string,string][],target:[string,string][]}[]}|null {

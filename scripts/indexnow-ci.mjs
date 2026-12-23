@@ -8,9 +8,9 @@
 //       After deploying: send the planned URLs, if there are any.
 //
 // IndexNow asks sites to send only real changes, so styling, asset file names,
-// data attributes (such as a build's commit) and whitespace are ignored. Pages
-// marked noindex, redirects, 404 pages and pages the site keeps out of its own
-// sitemap are never announced as new content.
+// data attributes (such as a build's commit), prefilled new-issue links and
+// whitespace are ignored. Pages marked noindex, redirects, 404 pages and pages
+// the site keeps out of its own sitemap are never announced as new content.
 // The key is the one <key>.txt file at the site root whose content is its name.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -64,6 +64,7 @@ export function meaningfulContent(html) {
     .replace(/<link\b[^>]*>/gi, (tag) => (/\brel\s*=\s*["']?(?:canonical|alternate)\b/i.test(tag) ? tag : ''))
     .replace(/<meta\b[^>]*\bname\s*=\s*["']?generator\b[^>]*>/gi, '')
     .replace(/\s(?:class|style|data-[\w-]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?(?=[\s/>])/gi, '')
+    .replace(/\shref="https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/new\?[^"]*"/gi, '')
     .replace(/\/_astro\/[^"'\s)<]+/g, '/_astro/asset')
     .replace(/\s+/g, ' ')
     .trim();

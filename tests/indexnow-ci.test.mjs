@@ -65,6 +65,9 @@ test('ignores styling and asset names but notices text, metadata and structured 
   const restyled = page('<p class="b" style="color:red">Hello</p><img src="/Site/_astro/x.222.png">', '<link rel="stylesheet" href="/a.2.css"><style>p{margin:0}</style><script type="module" src="/a.2.js"></script><script type="application/ld+json">{"name":"A"}</script>');
   assert.equal(meaningfulContent(before), meaningfulContent(restyled));
   assert.equal(meaningfulContent('<div data-revision="abc" id="x">A</div>'), meaningfulContent('<div data-revision="def" id="x">A</div>'));
+  const report = (query, repo = 'o/r/issues/new') => `<a href="https://github.com/${repo}?${query}">Report</a>`;
+  assert.equal(meaningfulContent(report('title=a&#38;body=b')), meaningfulContent(report('template=form.yml')));
+  assert.notEqual(meaningfulContent(report('q=a', 'o/r/issues')), meaningfulContent(report('q=b', 'o/r/issues')));
   assert.notEqual(meaningfulContent(before), meaningfulContent(before.replace('Hello', 'Goodbye')));
   assert.notEqual(meaningfulContent(before), meaningfulContent(before.replace('"A"', '"B"')));
   assert.notEqual(meaningfulContent(page('', '<link rel="canonical" href="/a/">')), meaningfulContent(page('', '<link rel="canonical" href="/b/">')));
