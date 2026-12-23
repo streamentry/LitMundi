@@ -75,8 +75,9 @@ so the build does not submit the site or claim observed search outcomes.
 
 ### Notify participating engines of actual changes
 
-The optional [IndexNow utility](INDEXNOW.md) compares live canonical pages
-before and after a release. Capture the first snapshot **before deploying**;
+CI does this automatically after each deployment; see [IndexNow](INDEXNOW.md).
+The steps below are for the older manual utility, which cannot currently read the
+largest reader pages. It compares live canonical pages before and after a release. Capture the first snapshot **before deploying**;
 capturing both snapshots afterward loses the changes you intended to report.
 
 ```sh

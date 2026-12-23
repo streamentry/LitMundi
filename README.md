@@ -179,11 +179,9 @@ Pull requests are validated and built. A successful push to `main` deploys throu
 
 The [sitemap index](https://streamentry.github.io/LitMundi/sitemap-index.xml) references separate English, Vietnamese, French and Spanish XML sitemaps. Only canonical public pages are listed: each literary edition has one canonical reader, with actual translation languages distinguished from interface languages. The previous `sitemap.xml` address remains a compatibility index. [Search discovery](docs/SEO.md) explains canonical URLs, accurate modification dates, verification and Google/Bing submission. On this GitHub Pages project URL, crawler policy belongs at `https://streamentry.github.io/robots.txt`; a project-level robots file cannot configure that host-root policy.
 
-[IndexNow release notifications](docs/INDEXNOW.md) can notify participating
-engines of verified changes between two live snapshots. Snapshot and plan
-commands are read-only; submission is an explicit post-deployment action with
-a retained plan/report. A receipt is not proof of indexing. The normal build
-and deployment workflow do not send notifications automatically.
+After each deployment, CI [notifies IndexNow search engines](docs/INDEXNOW.md) of
+the canonical pages that were added, changed or removed. Receipt is not proof of
+indexing, and Google does not take part in IndexNow.
 
 Ongoing work includes releasing eligible AI-assessed editions, responding to optional human feedback, improving the texts and obtaining independent archive custody. Reader reports and actual custodians must be recorded when they exist. GitHub's 30-day workflow artifact retention is not an independent mirror.
 
