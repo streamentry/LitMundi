@@ -74,4 +74,5 @@
 .segment[data-heading]{margin:.4rem 0 1.6rem;text-align:center}
 .reader .prose.chapter-heading,.parallel-reader .prose.chapter-heading{font:normal clamp(1.3rem,1.1rem + .8vw,1.75rem)/1.35 var(--serif);color:var(--ink);letter-spacing:-.01em;margin:0 0 6px;text-align:center;white-space:pre-line}
 .segment[data-heading] .passage-tools{justify-content:center;opacity:.55}
+#suggest-correction:target{outline:3px solid #a46b17;outline-offset:4px}
 .parallel-row .segment[data-heading]{margin-bottom:.8rem}

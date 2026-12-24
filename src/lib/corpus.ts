@@ -50,7 +50,7 @@ export function passagesFor(edition: Edition): [string,string][] {
   if (!structure) throw new Error('Missing structure: '+edition.work_id);
   return structure.segment_ids.filter(key => key in data).map(key => [key,data[key]]);
 }
-export {correctionUrl as issueUrl} from '../../scripts/lib/correction-context.mjs';
+export {correctionUrl as issueUrl,CORRECTION_ANCHOR} from '../../scripts/lib/correction-context.mjs';
 
 const alignmentModules = import.meta.glob('../../corpus/alignments/*/*.json', {eager:true,import:'default'}) as Record<string,{links:{source:string[],target:string[]}[]}>;
 export function parallelFor(edition:Edition): {source:Edition,rows:{source:[string,string][],target:[string,string][]}[]}|null {

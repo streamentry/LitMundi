@@ -2,7 +2,7 @@ import {existsSync,readFileSync,readdirSync,statSync} from 'node:fs';
 import {join,relative,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {correctionContexts} from './lib/correction-context.mjs';
+import {correctionTarget,correctionUrl,segmentsWithCorrectionLink,CORRECTION_ANCHOR} from './lib/correction-context.mjs';
 import {alignedPassages,isPublicEdition,reviewCategory,editionTitle,preferredEdition} from './lib/reader-data.mjs';
 
 const base='/LitMundi/',origin='https://streamentry.github.io';
@@ -210,9 +210,22 @@ for(const edition of published){
       assert.equal(metadata.translator,undefined,'AI must not be represented as a human translator in structured metadata');
       assert.equal(metadata.aggregateRating,undefined,'AI assessment is not a reader rating');
     }
-    const correctionLinks=[...html.matchAll(/href="(https:\/\/github\.com\/streamentry\/LitMundi\/issues\/new\?[^"]+)"/g)];
-    const covers=correctionContexts(correctionLinks.map(match=>match[1]));
-    for(const [record,items] of [[edition,passages],...(source?[[source,sourcePassages]]:[])])for(const [id] of items)assert.ok(covers(record.id,id),'Missing source/target passage correction context: '+record.id+' / '+id);
+    // Every passage must lead to a correction that names its own edition and passage: the page
+    // states the work and edition once, each passage holds the link, and the link's target exists.
+    const shell=elements(raw,'div').map(element=>element.attributes).find(item=>item['data-edition']&&item['data-work']);
+    assert.ok(shell,'Reader must state its work and edition for passage corrections');
+    assert.equal(shell['data-edition'],edition.id);assert.equal(shell['data-work'],work.id);
+    assert.ok(shell['data-correction-label'],'Passage correction links need an accessible name');
+    const editionLink=elements(raw,'a').find(element=>element.attributes.id===CORRECTION_ANCHOR);
+    assert.equal(editionLink?.attributes.href,correctionUrl(work.id,edition.id),'Passage correction links must lead to the edition correction link');
+    assert.ok(html.includes('/correction-links.js"'),'Reader must load the passage correction script');
+    const correctable=segmentsWithCorrectionLink(raw);
+    const sourceCell=source?[...raw.matchAll(/<section\b([^>]*)>/g)].map(match=>attrs(match[1])['data-source-cell']).find(Boolean):undefined;
+    if(source)assert.equal(sourceCell,source.id,'Source cells must name the source edition');
+    for(const [record,items,prefix] of [[edition,passages,''],...(source?[[source,sourcePassages,'source-']]:[])])for(const [id] of items){
+      assert.ok(correctable.has(prefix+id),'Missing source/target passage correction link: '+record.id+' / '+id);
+      assert.deepEqual(correctionTarget(prefix+id,edition.id,prefix?sourceCell:undefined),{edition:record.id,segment:id},'Passage correction must identify '+record.id+' / '+id);
+    }
   }
   for(const format of ['json','txt','epub','tsv'])assert.ok(existsSync('dist/downloads/'+edition.id+'.'+format),'Published download missing: '+edition.id+'.'+format);
 }
