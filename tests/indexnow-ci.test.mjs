@@ -68,6 +68,13 @@ test('ignores styling and asset names but notices text, metadata and structured 
   const report = (query, repo = 'o/r/issues/new') => `<a href="https://github.com/${repo}?${query}">Report</a>`;
   assert.equal(meaningfulContent(report('title=a&#38;body=b')), meaningfulContent(report('template=form.yml')));
   assert.notEqual(meaningfulContent(report('q=a', 'o/r/issues')), meaningfulContent(report('q=b', 'o/r/issues')));
+  // A passage's correction link is a tool, not text: its old prefilled form and its new short form read the same.
+  const tools = (link) => `<p>Text</p><div class="passage-tools"> <a href="#w:1">§ 1</a> ${link} </div>`;
+  const longLink = '<a href="https://github.com/o/r/issues/new?template=translation-correction.yml&work=w&edition=e&segment=w%3A1" aria-label="Suggest a correction to passage w:1">Suggest a correction<span aria-hidden="true"> ↗</span></a>';
+  const shortLink = '<a href="#suggest-correction" data-correction>Suggest a correction</a>';
+  assert.equal(meaningfulContent(tools(longLink)), meaningfulContent(tools(shortLink)));
+  assert.notEqual(meaningfulContent(tools(shortLink)), meaningfulContent(tools(shortLink).replace('Text', 'Other text')));
+  assert.notEqual(meaningfulContent(tools(shortLink)), meaningfulContent(tools('<a href="#elsewhere">Suggest a correction</a>')));
   assert.notEqual(meaningfulContent(before), meaningfulContent(before.replace('Hello', 'Goodbye')));
   assert.notEqual(meaningfulContent(before), meaningfulContent(before.replace('"A"', '"B"')));
   assert.notEqual(meaningfulContent(page('', '<link rel="canonical" href="/a/">')), meaningfulContent(page('', '<link rel="canonical" href="/b/">')));

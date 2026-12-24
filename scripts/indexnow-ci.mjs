@@ -56,6 +56,11 @@ export function readPage(html) {
 }
 
 /** Reduce a page to what a reader or search engine would notice changing. */
+// A correction link is a reader tool, not part of the text. Its two forms (the full form
+// address printed on every passage, and the short link that replaced it) must read alike,
+// or changing one into the other would announce every reader page as changed.
+const CORRECTION_LINK = /<a\b(?=[^>]*\shref="(?:#suggest-correction|https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/new\?template=translation-correction\.yml[^"]*)")[^>]*>[\s\S]*?<\/a>/gi;
+
 export function meaningfulContent(html) {
   return html
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -63,6 +68,7 @@ export function meaningfulContent(html) {
     .replace(/<script\b[^>]*\ssrc\s*=[^>]*>\s*<\/script>/gi, '')
     .replace(/<link\b[^>]*>/gi, (tag) => (/\brel\s*=\s*["']?(?:canonical|alternate)\b/i.test(tag) ? tag : ''))
     .replace(/<meta\b[^>]*\bname\s*=\s*["']?generator\b[^>]*>/gi, '')
+    .replace(CORRECTION_LINK, '')
     .replace(/\s(?:class|style|data-[\w-]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?(?=[\s/>])/gi, '')
     .replace(/\shref="https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/new\?[^"]*"/gi, '')
     .replace(/\/_astro\/[^"'\s)<]+/g, '/_astro/asset')

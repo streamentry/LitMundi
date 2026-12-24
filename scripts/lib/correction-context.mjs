@@ -9,16 +9,29 @@ export function correctionUrl(workId,editionId,segment='(whole edition)'){
   return NEW_ISSUE+'?'+new URLSearchParams({template:CORRECTION_FORM,work:workId,edition:editionId,segment});
 }
 
-// Index the prefilled correction links once per page. Parsing every link for every
-// passage made build verification quadratic in the length of a book.
-export function correctionContexts(hrefs){
-  const covered=new Map();
-  for(const href of hrefs){
-    const query=new URL(href).searchParams;
-    const edition=query.get('edition'),segment=query.get('segment');
-    if(query.get('template')!==CORRECTION_FORM||!query.get('work')||!edition||!segment)continue;
-    if(!covered.has(edition))covered.set(edition,new Set());
-    covered.get(edition).add(segment);
+// A passage does not carry that address itself. It carries a short link to the page's own
+// correction link (this anchor), and public/correction-links.js fills in the passage when
+// the reader reaches it. Printing the full address and its label on every passage made the site about 200 MB larger.
+export const CORRECTION_ANCHOR='suggest-correction';
+
+// Which edition and passage a passage's link reports. In the parallel view the original
+// text has the DOM id "source-<passage id>" inside a cell that names the source edition.
+export function correctionTarget(segmentDomId,pageEdition,sourceEdition){
+  return sourceEdition
+    ?{edition:sourceEdition,segment:segmentDomId.replace(/^source-/,'')}
+    :{edition:pageEdition,segment:segmentDomId};
+}
+
+// The DOM ids of the passages whose own tools hold the correction link. One pass over the
+// page: checking each passage separately made build verification quadratic in book length.
+export function segmentsWithCorrectionLink(html){
+  const found=new Set();
+  const link='href="#'+CORRECTION_ANCHOR+'" data-correction';
+  for(const part of html.split('<div class="segment" id="').slice(1)){
+    const tools=part.indexOf('<div class="passage-tools">');
+    if(tools<0)continue;
+    const end=part.indexOf('</div>',tools);
+    if(part.slice(tools,end<0?undefined:end).includes(link))found.add(part.slice(0,part.indexOf('"')));
   }
-  return (editionId,segmentId)=>covered.get(editionId)?.has(segmentId)??false;
+  return found;
 }
