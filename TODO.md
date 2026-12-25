@@ -2,7 +2,7 @@
 
 > Generated from [the canonical queue](research/vietnamese-translation-backlog.json). Edit the JSON, then run `npm run todo:render`; CI rejects a stale checklist.
 
-**500 selected works · 94 published · 180 todo · 0 in progress · 226 on hold.**
+**500 selected works · 94 published · 179 todo · 1 in progress · 226 on hold.**
 
 These are 500 new or unfinished translation tasks as of 2026-11-01. The previously published Wilde *The Artist* and Machado *Um Apólogo* are outside this count. A checked box means a complete Vietnamese edition is actually published in the corpus.
 
@@ -228,7 +228,7 @@ Publication still requires a complete current AI assessment with an unrounded we
 
 ## 201–250
 
-- [ ] **201. Edgar Allan Poe — The Raven** · en · poem · **Todo** · [Evidence](https://www.gutenberg.org/ebooks/1065)
+- [ ] **201. Edgar Allan Poe — The Raven** · en · poem · **Translating** · [Evidence](https://www.gutenberg.org/ebooks/1065)
 - [ ] **202. Nathaniel Hawthorne — The Scarlet Letter** · en · novel · **Todo** · [Evidence](https://www.gutenberg.org/ebooks/33)
 - [ ] **203. Mark Twain — Adventures of Huckleberry Finn** · en · novel · **Todo** · [Evidence](https://www.gutenberg.org/ebooks/76)
 - [ ] **204. Mark Twain — The Adventures of Tom Sawyer** · en · novel · **Todo** · [Evidence](https://www.gutenberg.org/ebooks/74)

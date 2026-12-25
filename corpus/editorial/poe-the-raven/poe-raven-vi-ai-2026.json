@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "work_id": "poe-the-raven",
+  "edition_id": "poe-raven-vi-ai-2026",
+  "source_edition_id": "poe-raven-en-pg1065",
+  "title_vi": "Con quạ",
+  "translation_direction": "en → vi; direct from the specifically identified complete English electronic witness",
+  "ai_disclosure": "Direct AI-produced Vietnamese verse by Claude Fable 5.2. The drafting system conducted the final full assessment; a separate-context assessment by the same model family read every pair and supplied findings first. No human translator, editor, reviewer, independent model consensus or actual reader feedback is recorded.",
+  "review_process": {
+    "rubric_id": "litmundi-literary-v2",
+    "required_ai_assessments": 1,
+    "minimum_weighted_score": 8.6,
+    "required_human_reviewers": 0,
+    "entry_conditions": [
+      "Complete named-source and Vietnamese texts, explicit alignment and exact content hashes.",
+      "Compare every source and target passage; disclose that this assessor also revised the text and has seen earlier AI assessments.",
+      "Source and target edition titles are present and compared explicitly; the title review must match both catalog title strings exactly."
+    ],
+    "exit_conditions": [
+      "One complete AI review with a weighted score at least 8.6 using the five unchanged weights and half-point category scores; no separate numerical dimension floors.",
+      "All canonical passages reviewed; no unresolved major or critical finding; source and target hashes match the final text.",
+      "Publication and rights status are recorded separately in the edition catalog; an AI score does not supply a license.",
+      "The selected review includes source_title, target_title and a substantive title rationale; changed titles require a fresh matching review."
+    ],
+    "human_feedback": "Optional after publication or while a work remains a draft; no prior human publication review is required by v2."
+  },
+  "decisions": [
+    {
+      "topic": "Form",
+      "decision": "Each stanza keeps six lines, one per English line: five lines of 7+7 syllables with a caesura and a closing line of seven syllables.",
+      "rationale": "The seven-syllable half-line is native to Vietnamese verse and gives a steady measure for Poe’s octameter; a first free-verse draft was judged to have lost the poem’s music."
+    },
+    {
+      "topic": "Refrain and rhyme",
+      "decision": "‘nothing more’ is ‘chẳng gì hơn nữa’ and ‘Nevermore’ is ‘Không bao giờ nữa’, so every stanza closes on ‘nữa’; the B rhyme is carried on -ưa/-ửa/-ữa (xưa, cửa, lửa, chứa, nữa). ‘Lenore’ is kept at line end though it cannot join that rhyme.",
+      "rationale": "This keeps Poe’s more/Nevermore link and lets ‘door’ (cửa) rhyme as it does in English. The chain is not yet sustained in every stanza; see the open findings."
+    },
+    {
+      "topic": "Address and voice",
+      "decision": "The narrator is ‘tôi’ in narration and ‘ta’ when he speaks to the bird, which is ‘ngươi’; the Raven is ‘nó’; ‘Quoth the Raven’ is ‘Con Quạ rằng’.",
+      "rationale": "‘rằng’ as a verb of speaking gives an archaic register comparable to ‘Quoth’; ‘ta/ngươi’ suits the commanding apostrophes."
+    },
+    {
+      "topic": "Witness readings",
+      "decision": "The readings of Project Gutenberg #1065 are translated as they stand: no stop after 1.10 line 2, ‘Be that our sign of parting’ without ‘word’ in 1.17, plural ‘shadows’ in 1.18.",
+      "rationale": "The edition translates one identified witness and does not silently correct it from other printings."
+    }
+  ],
+  "revision_history": [
+    {
+      "date": "2026-12-25",
+      "cycle": "vietnamese-500-poe-the-raven",
+      "scope": "Complete initial direct translation, separate-context full source/target assessment and concrete revisions before the selected final review.",
+      "changes": [
+        {
+          "segment": "poe-the-raven:1.1",
+          "category": "target_naturalness",
+          "severity": "minor",
+          "status": "resolved",
+          "explanation": "Round 1: ‘gõ vào buồng tôi, nơi cánh cửa’, a forced inversion repeated thirteen times and blurring where the bird perches, was a major finding; replaced throughout by the echo ‘cửa buồng tôi, … cửa’."
+        },
+        {
+          "segment": "poe-the-raven:1.14",
+          "category": "literary_voice",
+          "severity": "minor",
+          "status": "resolved",
+          "explanation": "Round 1: free lines of 8 to 27 syllables with no metre were a major finding; the whole poem was recast in 7+7 syllable lines with a 7-syllable closing line."
+        },
+        {
+          "segment": "poe-the-raven:1.2",
+          "category": "imagery_consistency",
+          "severity": "minor",
+          "status": "resolved",
+          "explanation": "Round 1: ‘tháng Chạp’ (lunar twelfth month) domesticated ‘December’ and ‘hiếm có’ was prosaic for ‘rare’; now ‘tháng Mười Hai’ and ‘tuyệt trần, rạng rỡ’ (also in 1.16)."
+        },
+        {
+          "segment": "poe-the-raven:1.15",
+          "category": "imagery_consistency",
+          "severity": "minor",
+          "status": "resolved",
+          "explanation": "Round 1: ‘dầu thơm xoa dịu ở Gilead’ paraphrased the biblical balm; now ‘nhũ hương’, and ‘đồ tà ác’ became ‘loài yêu tà’ (also in 1.16)."
+        },
+        {
+          "segment": "poe-the-raven:1.9",
+          "category": "imagery_consistency",
+          "severity": "minor",
+          "status": "resolved",
+          "explanation": "Round 2: ‘above my/his chamber door’ varied between ‘trên cửa’ and ‘trên cánh cửa’; unified in 1.7, 1.9 and 1.18."
+        },
+        {
+          "segment": "poe-the-raven:1.16",
+          "category": "target_naturalness",
+          "severity": "minor",
+          "status": "resolved",
+          "explanation": "Round 2: ‘Nó có ôm’ used the raven’s pronoun for the soul and lost the future sense; now ‘Có được ôm’."
+        }
+      ]
+    }
+  ],
+  "selection_limit": "Chosen for a complete, directly sourced and openly reusable Vietnamese edition. Existing Vietnamese translations, their quality and reader demand have not been comprehensively assessed; no absence or superiority claim is made.",
+  "glossary": [
+    {
+      "source_term": "nothing more / Nevermore",
+      "draft_rendering": "chẳng gì hơn nữa / Không bao giờ nữa",
+      "alternatives": [],
+      "rationale": "Fixed refrains sharing the last word ‘nữa’.",
+      "passages": [
+        "poe-the-raven:1.1",
+        "poe-the-raven:1.8",
+        "poe-the-raven:1.18"
+      ],
+      "evidence_urls": []
+    },
+    {
+      "source_term": "my chamber door",
+      "draft_rendering": "cửa buồng tôi, … cửa",
+      "alternatives": [
+        "buồng tôi, nơi cánh cửa (round 1, rejected as a forced inversion)"
+      ],
+      "rationale": "An echo of ‘cửa’ keeps the rhyme word at line end in natural word order.",
+      "passages": [
+        "poe-the-raven:1.1",
+        "poe-the-raven:1.7",
+        "poe-the-raven:1.18"
+      ],
+      "evidence_urls": []
+    },
+    {
+      "source_term": "rare and radiant maiden",
+      "draft_rendering": "thiếu nữ tuyệt trần, rạng rỡ",
+      "alternatives": [
+        "thiếu nữ hiếm có và rạng ngời (round 1)"
+      ],
+      "rationale": "Identical at both occurrences.",
+      "passages": [
+        "poe-the-raven:1.2",
+        "poe-the-raven:1.16"
+      ],
+      "evidence_urls": []
+    },
+    {
+      "source_term": "Night’s Plutonian shore",
+      "draft_rendering": "bến Diêm phủ của Đêm xưa",
+      "alternatives": [
+        "bến bờ Diêm phủ của Đêm (rounds 1–2, without the added ‘xưa’)"
+      ],
+      "rationale": "Identical at both occurrences; ‘xưa’ is an addition for rhyme and ‘Diêm phủ’ a domestication, both recorded as open findings.",
+      "passages": [
+        "poe-the-raven:1.8",
+        "poe-the-raven:1.17"
+      ],
+      "evidence_urls": []
+    },
+    {
+      "source_term": "nepenthe / balm in Gilead / Aidenn",
+      "draft_rendering": "thuốc quên sầu / nhũ hương Gilead / Aidenn",
+      "alternatives": [],
+      "rationale": "‘nhũ hương’ is the Vietnamese Bible’s word for the balm; Poe’s spelling ‘Aidenn’ is kept.",
+      "passages": [
+        "poe-the-raven:1.14",
+        "poe-the-raven:1.15",
+        "poe-the-raven:1.16"
+      ],
+      "evidence_urls": []
+    }
+  ],
+  "witness_decision": "Selected Project Gutenberg #1065, a complete electronic transcription of the poem in 18 six-line stanzas. Its page does not name the printing it follows and it was not collated; its own readings are kept. First published in the New York Evening Mirror, 29 January 1845.",
+  "updated_at": "2026-12-25",
+  "stage": "draft_below_threshold",
+  "source_sha256": "10c8b67ae19c1e481dbbf0084b25199f4938743f183e0273e4f5bc37895b5414",
+  "target_sha256": "6d9e5507c7d68c29ce2b65227b1430b14e1ae9be058824277c81d88160c8e523",
+  "coverage": {
+    "canonical_passages": 18,
+    "translated_passages": 18,
+    "aligned_passages": 18
+  },
+  "ai_review_record": "corpus/reviews/poe-the-raven/poe-raven-vi-ai-2026/ai-review-v2-2026-12-25.json",
+  "current_quality_assessment": {
+    "rubric_id": "litmundi-literary-v2",
+    "weighted_score": 8.15,
+    "threshold": 8.6,
+    "passes_ai_quality_gate": false,
+    "publication_status_authority": "corpus/catalog/editions.json"
+  },
+  "unresolved_questions": [
+    {
+      "segment": "poe-the-raven:1.15",
+      "category": "literary_voice",
+      "severity": "major",
+      "status": "open",
+      "explanation": "Lines 2, 4 and 5 end ‘bờ này / ta cầu xin / ta cầu xin’: the stanza has no end rhyme outside the refrain and no internal rhyme in lines 1 and 3, so it reads as unrhymed syllabics; the second half of line 5 is also one syllable short."
+    },
+    {
+      "segment": "poe-the-raven:1.11",
+      "category": "target_naturalness",
+      "severity": "major",
+      "status": "open",
+      "explanation": "Lines 4–5 (‘till his songs one burden bore— / Till the dirges of his Hope that melancholy burden bore’): line 4 is telegraphic, line 5 ‘mang u sầu chỉ một điệp khúc’ does not parse as ‘bore that melancholy burden’ and drops the possessor of ‘his Hope’, and the ‘khúc/khúc’ ending breaks the rhyme with ‘chứa/nữa’."
+    },
+    {
+      "segment": "poe-the-raven:1.8",
+      "category": "literary_voice",
+      "severity": "major",
+      "status": "open",
+      "explanation": "Pattern across stanzas 8–18: Poe’s internal rhymes in lines 1 and 3 are reproduced in stanzas 1–5 but almost none survive from stanza 8 on (only 12.3 ‘êm/thêm’, 14.3 ‘ban/sang’, 17.1 ‘biệt/thét’, 18.3 ‘quỷ/mị’). The form the translation sets up is dropped in the second half, where the poem intensifies."
+    },
+    {
+      "segment": "poe-the-raven:1.18",
+      "category": "literary_voice",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "Lines 4–5 end ‘sàn nhà / sàn nhà’, so the closing stanza’s rhyme chain breaks at the climax; line 6 ‘Sẽ được nâng’ is a passive calque with a bare verb."
+    },
+    {
+      "segment": "poe-the-raven:1.8",
+      "category": "semantic_fidelity",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘Đêm xưa’ adds ‘of old’ to ‘Nightly shore’ and ‘Night’s Plutonian shore’ for rhyme (also in 1.17); ‘Quạ cổ’ for ‘ancient Raven’ can be misread as ‘raven’s neck’; line 2 ends on ‘mang’ with an awkward inversion; ‘Diêm phủ’ domesticates ‘Plutonian’ beside names left Western."
+    },
+    {
+      "segment": "poe-the-raven:1.3",
+      "category": "target_naturalness",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "Line 1 puts the caesura between adverb and verb (‘khẽ | sột soạt’); line 2 ‘kinh hoàng lạ chưa từng có xưa’ is telegraphic and flattens ‘fantastic’."
+    },
+    {
+      "segment": "poe-the-raven:1.2",
+      "category": "target_naturalness",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘từng hòn than riêng hấp hối’ calques ‘each separate’, and ‘lụi lửa’ partly repeats ‘hấp hối’."
+    },
+    {
+      "segment": "poe-the-raven:1.5",
+      "category": "target_naturalness",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "Line 2 breaks after ‘mà’ and ‘chưa người trần dám mơ’ is elliptical and unrhymed; in line 3 ‘sang’ is rhyme filler."
+    },
+    {
+      "segment": "poe-the-raven:1.10",
+      "category": "target_naturalness",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘bay đi xưa’ (lines 4–5) is unidiomatic and loses the plural ‘Hopes’; ‘chỉ vừa lẩm bẩm’ reads as temporal; ‘chẳng chừa’ is filler. The missing stop after line 2 follows the witness."
+    },
+    {
+      "segment": "poe-the-raven:1.12",
+      "category": "semantic_fidelity",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘Kêu khàn chi’ shifts ‘meant in croaking’ to ‘why it croaks’ and ‘chi’ is dialectal; in line 5 ‘điềm gở’ is a noun inside an adjective chain."
+    },
+    {
+      "segment": "poe-the-raven:1.13",
+      "category": "target_naturalness",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘Thế và hơn thế tôi ngồi đoán’ is a stiff calque; ‘chan chứa’ (lines 4–5) is added for rhyme; line 6 has eight syllables."
+    },
+    {
+      "segment": "poe-the-raven:1.14",
+      "category": "semantic_fidelity",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘Do Seraphim lắc’ is a passive calque and ‘lắc’ is wrong for a swung censer; ‘Chúa tạm ban’ drops ‘thy … thee’; ‘Uống, uống’ loses ‘oh’ and weakens ‘quaff’; line 2 ends off-rhyme."
+    },
+    {
+      "segment": "poe-the-raven:1.16",
+      "category": "editorial_mechanics",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "Line 4 needs a comma after ‘thánh thiện’ (as in line 5 and 1.2); ‘thánh thiện’ also flattens ‘sainted’."
+    },
+    {
+      "segment": "poe-the-raven:1.17",
+      "category": "semantic_fidelity",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘tôi bật thét’ omits ‘upstarting’ (springing to his feet)."
+    },
+    {
+      "segment": "poe-the-raven:1.7",
+      "category": "literary_voice",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘chẳng thèm cúi chào một cái’ is colloquial and adds disdain; line 1 has no internal rhyme for ‘shutter/flutter’."
+    },
+    {
+      "segment": "poe-the-raven:1.1",
+      "category": "imagery_consistency",
+      "severity": "minor",
+      "status": "open",
+      "explanation": "‘tapping’ and ‘rapping’ are both ‘gõ’ here and in 1.4, so the alternation is flattened; ‘thuở xưa’ is added to ‘forgotten lore’ for rhyme."
+    }
+  ],
+  "title_review": {
+    "source_title": "The Raven",
+    "target_title": "Con quạ",
+    "rationale": "‘Con quạ’ is the usual Vietnamese name for the poem and is accurate and idiomatic. The lower-case ‘quạ’ follows Vietnamese title capitalisation while the body capitalises ‘Quạ’ as the source does ‘Raven’; no defect was found in the title."
+  },
+  "passage_assessment_notes": [
+    {
+      "passages": [
+        "poe-the-raven:1.1",
+        "poe-the-raven:1.2",
+        "poe-the-raven:1.3",
+        "poe-the-raven:1.4",
+        "poe-the-raven:1.5",
+        "poe-the-raven:1.6"
+      ],
+      "assessment": "Compared the midnight tapping, the memory of Lenore, the curtains, the empty doorway and the window."
+    },
+    {
+      "passages": [
+        "poe-the-raven:1.7",
+        "poe-the-raven:1.8",
+        "poe-the-raven:1.9",
+        "poe-the-raven:1.10",
+        "poe-the-raven:1.11",
+        "poe-the-raven:1.12"
+      ],
+      "assessment": "Compared the Raven’s entrance, the first ‘Nevermore’, the narrator’s explanations and his settling before the bird."
+    },
+    {
+      "passages": [
+        "poe-the-raven:1.13",
+        "poe-the-raven:1.14",
+        "poe-the-raven:1.15",
+        "poe-the-raven:1.16",
+        "poe-the-raven:1.17",
+        "poe-the-raven:1.18"
+      ],
+      "assessment": "Compared the cushion, the censer and nepenthe, the two ‘Prophet’ questions, the dismissal and the final stanza."
+    }
+  ]
+}
