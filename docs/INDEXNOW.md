@@ -1,10 +1,35 @@
 # IndexNow after a verified deployment
 
-LitMundi has a small, explicit release utility for notifying participating search
-engines about changed pages. It uses Python's standard library and the live
-canonical sitemap inventory. **It is not an unattended workflow:** no scheduled
-job or automatic notification runs after deployment. An operator captures the
-before/after evidence, reviews the plan and explicitly runs `submit`.
+## Automatic notification
+
+CI notifies IndexNow after every deployment from `main`. No one needs to run anything.
+
+1. Before deploying, `scripts/indexnow-ci.mjs` compares the new build with the live site and
+   plans only the canonical pages that were added, changed or removed. Styling-only changes and
+   changes to prefilled "report a problem" links are ignored.
+2. After a successful deployment, the `Notify IndexNow` job sends that plan. If nothing
+   changed, it sends nothing.
+
+A failed notification never undoes a deployment. If sending failed, re-run only that job
+within 7 days to send the same plan. Do not re-run the whole workflow: the site is already
+updated, so a new plan would be empty. If planning itself failed, there is nothing to
+re-send, and the sitemap covers those pages.
+
+To preview a plan without sending it, build the site and run:
+
+```sh
+node scripts/indexnow-ci.mjs plan dist https://streamentry.github.io/LitMundi/ /tmp/indexnow-plan.json
+```
+
+## Manual utility
+
+The rest of this page describes the older, reviewable tool, `scripts/indexnow.py`. **It
+cannot currently capture the full site.** On 23 December 2026 its snapshot stopped at the
+*Jane Eyre* reader, which is larger than its 4 MiB page limit. Use the automatic job unless
+that limit is raised.
+
+The tool uses Python's standard library and the live canonical sitemap inventory. An
+operator captures the before/after evidence, reviews the plan and explicitly runs `submit`.
 
 An accepted notification is not proof of crawling, indexing, ranking or an AI
 citation. IndexNow does not submit a sitemap to Google Search Console and does

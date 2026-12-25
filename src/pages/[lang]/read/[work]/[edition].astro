@@ -7,7 +7,7 @@ import Illustration from '../../../../components/Illustration.astro';
 import {profileFor,localized,readingMinutes,readingLabel} from '../../../../lib/profiles';
 import {sectionTitle} from '../../../../lib/sections';
 import {strings,supported,type Locale} from '../../../../lib/i18n';
-import {catalog,languageNames,issueUrl,passagesFor,readableEditions,publishedEditions,resolveEdition,parallelFor,publicWorks,bestEdition,reviewCategory,editionTitle} from '../../../../lib/corpus';
+import {catalog,languageNames,issueUrl,CORRECTION_ANCHOR,passagesFor,readableEditions,publishedEditions,resolveEdition,parallelFor,publicWorks,bestEdition,reviewCategory,editionTitle} from '../../../../lib/corpus';
 import {pagePath,assetPath} from '../../../../lib/urls';
 import {canonicalEditionPath} from '../../../../lib/seo';
 import {labels,workSummary,authorSlug,readerPageTitle,readerPageDescription} from '../../../../lib/discovery';
@@ -86,7 +86,7 @@ const structuredData=published?{
   {tagline&&<p class="lede" lang={tagline.language}>{tagline.value}</p>}
   <p lang={summary.language} data-work-summary={w.id}>{summary.text}</p>
   <p class="muted" lang={e.kind==='source'?'en':e.language}>{e.label}</p>
-  <div class="tools"><a href={pagePath(lang,'works',w.id)}>← {t.all}</a><a href={issueUrl(w.id,e.id)}>{t.feedback} <span aria-hidden="true">↗</span></a></div>
+  <div class="tools"><a href={pagePath(lang,'works',w.id)}>← {t.all}</a><a id={CORRECTION_ANCHOR} href={issueUrl(w.id,e.id)}>{t.feedback} <span aria-hidden="true">↗</span></a></div>
   <details class="edition-picker"><summary>{t.edition}: {languageNames[e.language]??e.language}</summary><ul>{reading.map(other=><li><a href={pagePath(lang,'read',w.id,other.id)} aria-current={other.id===e.id?'page':undefined}><span lang={other.title?other.language:w.original_language}>{editionTitle(w,other)}</span> · {languageNames[other.language]??other.language} · {other.label}</a></li>)}</ul></details>
   {legacy&&<p class="notice"><a href={current}>{t.legacy}</a></p>}
   <div class="notice" data-review-category={category} data-publication-policy={e.publication_policy}><p><strong>{published?notice:t.sampleNotice}</strong></p>{published&&category==='ai'&&typeof e.review.score==='number'&&<p data-ai-score={e.review.score}>{t.aiScore}: <strong>{e.review.score.toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:2})}/10</strong>. {t.scoreContext}</p>}{e.provenance.text_url&&<p><a href={e.provenance.text_url}>{t.sourceWitness} <span aria-hidden="true">↗</span></a></p>}</div>
@@ -111,7 +111,7 @@ const structuredData=published?{
   {published&&<details class="metadata"><summary>{t.download}</summary><p>{t.downloadHint}</p><div class="download-links">{['json','txt','epub'].map(format=><a href={assetPath('downloads/'+e.id+'.'+format)} download>{format.toUpperCase()}</a>)}</div></details>}
   {published&&<Citation work={w} edition={e} source={parallel?.source} locale={lang}/>}
 </section></div>
-<div class="reader-shell" data-edition={e.id}>
+<div class="reader-shell" data-edition={e.id} data-work={w.id} data-correction-label={t.passageCorrection}>
   <div class="reading-tools">
     {published&&<div class="progress-controls" hidden data-progress-controls data-storage-error={t.storageUnavailable}>
       <div class="progress-top"><label for="reading-progress">{t.readingProgress}</label><progress id="reading-progress" max={passages.length} value="0"></progress><output id="progress-count">0 / {passages.length}</output></div>
@@ -135,10 +135,10 @@ const structuredData=published?{
     <div class="parallel-heading"><h2>{languageNames[parallel.source.language]??parallel.source.language} · {t.original}</h2><h2>{languageNames[e.language]??e.language} · {badge}</h2></div>
     {rowSections.map(s=><div class="chapter" role="group" id={'section-'+s.n} data-chapter={s.n} aria-label={paged?sectionLabel(s.n,s.title):undefined}>{paged&&!s.title&&<h2 class="chapter-title">{sectionLabel(s.n)}</h2>}
     {s.items.map((row,ri)=><div class="parallel-row">
-      <section class="parallel-cell" data-source-cell={parallel.source.id}><p class="language-label">{languageNames[parallel.source.language]??parallel.source.language}</p>{row.source.map(([id,text],pi)=><Passage heading={paged&&ri===0&&pi===0&&sectionTitle(text)!==null} id={id} anchorId={'source-'+id} permalink={pagePath(lang,'read',w.id,parallel.source.id)+'#'+id} text={text} language={parallel.source.language} locale={lang} workId={w.id} editionId={parallel.source.id} track={false}/>)}</section>
-      <section class="parallel-cell" data-target-cell={e.id}><p class="language-label">{languageNames[e.language]??e.language}</p>{row.target.map(([id,text],pi)=><Passage heading={ri===0&&pi===0&&!!s.title} id={id} text={text} language={e.language} locale={lang} workId={w.id} editionId={e.id}/>)}</section>
+      <section class="parallel-cell" data-source-cell={parallel.source.id}><p class="language-label">{languageNames[parallel.source.language]??parallel.source.language}</p>{row.source.map(([id,text],pi)=><Passage heading={paged&&ri===0&&pi===0&&sectionTitle(text)!==null} id={id} anchorId={'source-'+id} permalink={pagePath(lang,'read',w.id,parallel.source.id)+'#'+id} text={text} language={parallel.source.language} locale={lang} track={false}/>)}</section>
+      <section class="parallel-cell" data-target-cell={e.id}><p class="language-label">{languageNames[e.language]??e.language}</p>{row.target.map(([id,text],pi)=><Passage heading={ri===0&&pi===0&&!!s.title} id={id} text={text} language={e.language} locale={lang}/>)}</section>
     </div>)}</div>)}
-  </article>:<article class="reader" lang={e.language} aria-label={title}>{textSections.map(s=><div class="chapter" role="group" id={'section-'+s.n} data-chapter={s.n} aria-label={paged?sectionLabel(s.n,s.title):undefined}>{paged&&!s.title&&<h2 class="chapter-title">{sectionLabel(s.n)}</h2>}{s.items.map(([id,text],pi)=><Passage heading={pi===0&&!!s.title} id={id} text={text} language={e.language} locale={lang} workId={w.id} editionId={e.id}/>)}</div>)}</article>}
+  </article>:<article class="reader" lang={e.language} aria-label={title}>{textSections.map(s=><div class="chapter" role="group" id={'section-'+s.n} data-chapter={s.n} aria-label={paged?sectionLabel(s.n,s.title):undefined}>{paged&&!s.title&&<h2 class="chapter-title">{sectionLabel(s.n)}</h2>}{s.items.map(([id,text],pi)=><Passage heading={pi===0&&!!s.title} id={id} text={text} language={e.language} locale={lang}/>)}</div>)}</article>}
   {paged&&<div class="chapter-pager chapter-pager-end" hidden data-chapter-pager data-chapter-total={sections.length} role="group" aria-label={ui.chapterNav}>
     <button type="button" data-chapter-prev>← {ui.chapterPrev}</button>
     <span class="chapter-count" data-chapter-count>1 {ui.chapterOf} {sections.length}</span>
@@ -157,6 +157,7 @@ const structuredData=published?{
   </nav>}
 </div>
 <script>import '../../../../scripts/reading-progress';import '../../../../scripts/chapter-pages';</script>
+<script is:inline type="module" src={assetPath('correction-links.js')}></script>
 </Base>
 <style>
   .reader-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:14px 0 24px}

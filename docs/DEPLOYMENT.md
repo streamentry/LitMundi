@@ -52,7 +52,7 @@ This read-only check compares production routes, complete passage text, provenan
 - All four interface roots, each public work and source-edition route, `sitemap-index.xml`, every referenced language sitemap, the `sitemap.xml` compatibility index and the 404 page.
 - Language switching keeps the work/edition and passage context; text-language fallback is explicit.
 - Published text search, author/language filters, JSON/TXT/EPUB downloads, provenance and copyright notices.
-- Passage permalinks and GitHub correction links contain the correct work, edition and segment. Inspect the issue form without submitting a fabricated reader report.
+- Passage permalinks contain the correct work, edition and segment. Hover or focus a passage's “Suggest a correction” link, then open it: the issue form shows that work, edition and segment. With JavaScript off, the same link moves to the edition's correction link near the title. Inspect the issue form without submitting a fabricated reader report.
 - No draft reader route, draft search text or publication download appears. Legacy demonstration aliases remain non-indexed.
 - Mobile layout and keyboard reading/edition navigation. Optional saved position stays local and can be cleared.
 
@@ -75,8 +75,9 @@ so the build does not submit the site or claim observed search outcomes.
 
 ### Notify participating engines of actual changes
 
-The optional [IndexNow utility](INDEXNOW.md) compares live canonical pages
-before and after a release. Capture the first snapshot **before deploying**;
+CI does this automatically after each deployment; see [IndexNow](INDEXNOW.md).
+The steps below are for the older manual utility, which cannot currently read the
+largest reader pages. It compares live canonical pages before and after a release. Capture the first snapshot **before deploying**;
 capturing both snapshots afterward loses the changes you intended to report.
 
 ```sh

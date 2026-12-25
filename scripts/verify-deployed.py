@@ -43,6 +43,40 @@ def elements(markup, tag):
     return [(raw, attributes(raw), html.unescape(re.sub(r"<[^>]*>", "", body))) for raw, body in re.findall(r"<" + tag + r"\b([^>]*)>([\s\S]*?)</" + tag + r">", markup)]
 
 
+def correction_problems(markup, work, edition, source, texts):
+    """Each passage links to the page's correction link; the page names the work and editions once.
+
+    Mirrors scripts/verify-build.mjs. public/correction-links.js turns a passage's short link
+    into the prefilled form address from these same attributes.
+    """
+    problems = []
+    shells = [attrs for _, attrs, _ in elements(markup, "div") if "data-edition" in attrs and "data-work" in attrs]
+    if not shells or shells[0]["data-edition"] != edition["id"] or shells[0]["data-work"] != work["id"] or not shells[0].get("data-correction-label"):
+        problems.append("Reader does not state its work and edition for passage corrections")
+    anchors = [attrs for _, attrs, _ in elements(markup, "a") if attrs.get("id") == "suggest-correction"]
+    link = urlparse(anchors[0].get("href", "")) if anchors else urlparse("")
+    expected = {"template": ["translation-correction.yml"], "work": [work["id"]], "edition": [edition["id"]], "segment": ["(whole edition)"]}
+    if (link.scheme, link.netloc, link.path) != ("https", "github.com", "/streamentry/LitMundi/issues/new") or parse_qs(link.query) != expected:
+        problems.append("Edition correction link is missing or names the wrong work/edition")
+    if '/correction-links.js"' not in markup:
+        problems.append("Passage correction script is not loaded")
+    correctable = set()
+    for part in markup.split('<div class="segment" id="')[1:]:
+        tools = part.find('<div class="passage-tools">')
+        if tools < 0:
+            continue
+        end = part.find("</div>", tools)
+        if 'href="#suggest-correction" data-correction' in part[tools:end if end >= 0 else None]:
+            correctable.add(html.unescape(part[:part.index('"')]))
+    if source and source["id"] not in {attributes(raw).get("data-source-cell") for raw in re.findall(r"<section\b([^>]*)>", markup)}:
+        problems.append("Source cells do not name the source edition")
+    for record, prefix in [(edition, ""), *([(source, "source-")] if source else [])]:
+        for identifier in texts[record["id"]]:
+            if prefix + identifier not in correctable:
+                problems.append("Missing source/target correction link " + record["id"] + " / " + identifier)
+    return problems
+
+
 def comparison_problems(markup, edition, source, rows):
     """Check the native control and markup contract, never computed CSS visibility."""
     problems = []
@@ -172,7 +206,8 @@ def main():
         jobs[route] = (200, "social-image", dimensions)
     for route, kind in [("", "root"), ("sitemap-index.xml", "sitemap-index"), ("sitemap.xml", "sitemap-index"),
                         *((name, "sitemap-child") for name in child_by_name),
-                        ("robots.txt", "robots"), ("search-index.json", "search"), ("downloads/manifest.json", "download-manifest")]:
+                        ("robots.txt", "robots"), ("search-index.json", "search"), ("downloads/manifest.json", "download-manifest"),
+                        ("correction-links.js", "correction-script")]:
         jobs[route] = (200, kind, None)
     jobs["this-route-must-not-exist/"] = (404, "excluded", None)
 
@@ -296,11 +331,7 @@ def main():
                                 problems.append("Incorrect selected edition title in work navigation")
                         if category == "ai" and (metadata.get("creativeWorkStatus") != "AI-reviewed publication" or "translator" in metadata or "aggregateRating" in metadata):
                             problems.append("AI structured metadata implies an incorrect review or person/rating claim")
-                        correction_bodies = [parse_qs(urlparse(link).query).get("body", [""])[0] for link in re.findall(r'href="(https://github\.com/streamentry/LitMundi/issues/new\?[^"]+)"', decoded)]
-                        for record in [edition, *([source] if source else [])]:
-                            for identifier in texts[record["id"]]:
-                                if not any("Edition ID: " + record["id"] + "\n" in body and "Segment ID: " + identifier + "\n" in body for body in correction_bodies):
-                                    problems.append("Missing source/target correction identity " + record["id"] + " / " + identifier)
+                        problems.extend(correction_problems(text, work, edition, source, texts))
                         if edition["provenance"]["citation"] not in decoded or edition["rights"]["basis"] not in decoded:
                             problems.append("Source attribution or rights assessment missing")
                     if kind == "legacy":
@@ -341,6 +372,8 @@ def main():
                             expected_entries = parse_sitemap((root / "dist" / route).read_bytes(), canonical_base, info["locale"], route)
                             if found != expected_entries:
                                 problems.append("Deployed child sitemap differs from canonical routes/hreflang")
+                    if kind == "correction-script" and data != (root / "public/correction-links.js").read_bytes():
+                        problems.append("Passage correction script differs from the tested file")
                     if kind == "download-manifest" and data != (root / "public/downloads/manifest.json").read_bytes():
                         problems.append("Download manifest differs from tested build")
                     if kind == "robots" and urljoin(canonical_base, "sitemap-index.xml") not in text:

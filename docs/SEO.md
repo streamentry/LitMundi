@@ -6,6 +6,30 @@ content and the canonical URL policy below. A successful build makes these files
 available; it does not establish search-engine submission, indexing, ranking or
 citation by an AI system.
 
+## Rules for every public page
+
+SEO and GEO (being cited in AI answers) are the same work here. When you add or change a
+page:
+
+1. Give each page one topic, with the author, the work and the actual text language in the
+   title.
+2. Open work pages with a plain statement of what the text is, who wrote it, which source
+   it follows and how the translation was made.
+3. Publish what only LitMundi has: exact source witnesses, aligned passages, review history
+   and rights evidence. Do not add generic plot summaries or pages for search phrases.
+4. Keep AI involvement and review status visible, and never state them more strongly in a
+   title, description or JSON-LD than on the page.
+5. Keep the literary text in the HTML, with correct `lang` values and stable passage links.
+6. Do not write separate text for AI systems, hide text or add keyword lists.
+7. Keep URLs permanent. `npm run verify:ids` protects them.
+8. Never change a date, or weaken `scripts/verify-seo.py`, to look fresher or pass a check.
+
+`npm run verify:build` enforces the technical parts of the policy below. Rules 1 to 4 and 6
+need a review. After each deployment, CI [notifies IndexNow](INDEXNOW.md) of real changes.
+
+Basis: [Google's guide to generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide),
+checked on 23 December 2026.
+
 ## Public endpoints
 
 | File | Purpose |

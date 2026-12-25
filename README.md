@@ -107,7 +107,7 @@ Current edition states and qualifying evidence are recorded in [the catalog](cor
 | [Charles Dickens — Great Expectations](corpus/editorial/dickens-great-expectations/dickens-great-expectations-vi-ai-2026.json) | English; Project Gutenberg #1400 | 3893 | 8.63 | AI-reviewed translation published |
 | [Natsume Sōseki — Kokoro (こゝろ)](corpus/editorial/soseki-kokoro/soseki-kokoro-vi-ai-2026.json) | Japanese; Aozora Bunko card 773 | 1331 | 8.73 | AI-reviewed translation published |
 
-All ninety-six originals are published, giving one hundred and ninety-two public editions in total. These AI assessments disclose that the same AI system revised and evaluated the translations; they do not claim independent human review or reader validation. [The first 500-program batch](docs/BATCH-001-VIETNAMESE-500.md) records the three newly qualifying Vietnamese editions and their complete 67 source/target paragraph pairs. Pardo Bazán's earlier failing 8.55 assessment remains in the review history.
+Ninety-seven originals are published; ninety-six have a published Vietnamese translation, giving one hundred and ninety-three public editions in total. Poe's *The Raven* has a published original and an [unpublished Vietnamese draft](corpus/editorial/poe-the-raven/poe-raven-vi-ai-2026.json) whose current AI assessment (8.15, three open major findings) is below the threshold. These AI assessments disclose that the same AI system revised and evaluated the translations; they do not claim independent human review or reader validation. [The first 500-program batch](docs/BATCH-001-VIETNAMESE-500.md) records the three newly qualifying Vietnamese editions and their complete 67 source/target paragraph pairs. Pardo Bazán's earlier failing 8.55 assessment remains in the review history.
 
 The [AI-first release report](docs/RELEASE-AI-FIRST-2026-11-01.md) records the policy change, actual assessments and technical verification.
 
@@ -179,11 +179,9 @@ Pull requests are validated and built. A successful push to `main` deploys throu
 
 The [sitemap index](https://streamentry.github.io/LitMundi/sitemap-index.xml) references separate English, Vietnamese, French and Spanish XML sitemaps. Only canonical public pages are listed: each literary edition has one canonical reader, with actual translation languages distinguished from interface languages. The previous `sitemap.xml` address remains a compatibility index. [Search discovery](docs/SEO.md) explains canonical URLs, accurate modification dates, verification and Google/Bing submission. On this GitHub Pages project URL, crawler policy belongs at `https://streamentry.github.io/robots.txt`; a project-level robots file cannot configure that host-root policy.
 
-[IndexNow release notifications](docs/INDEXNOW.md) can notify participating
-engines of verified changes between two live snapshots. Snapshot and plan
-commands are read-only; submission is an explicit post-deployment action with
-a retained plan/report. A receipt is not proof of indexing. The normal build
-and deployment workflow do not send notifications automatically.
+After each deployment, CI [notifies IndexNow search engines](docs/INDEXNOW.md) of
+the canonical pages that were added, changed or removed. Receipt is not proof of
+indexing, and Google does not take part in IndexNow.
 
 Ongoing work includes releasing eligible AI-assessed editions, responding to optional human feedback, improving the texts and obtaining independent archive custody. Reader reports and actual custodians must be recorded when they exist. GitHub's 30-day workflow artifact retention is not an independent mirror.
 

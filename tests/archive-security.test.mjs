@@ -122,7 +122,9 @@ test('standalone TSV preserves attribution, rights and every canonical passage',
     const bundle=editionBundle(corpus,edition),lines=tabSeparated(bundle).split('\n');
     const columns=lines[0].split('\t');
     for(const required of ['edition_id','author','translator','license','source_citation','source_url','content_sha256','passage_id','text','canonical_url','source_edition_id','source_canonical_url','source_catalog_url','edition_provenance'])assert.ok(columns.includes(required),'TSV loses '+required);
-    const rows=lines.slice(1,-1).map(line=>Object.fromEntries(line.split('\t').map((cell,index)=>[columns[index],decode(cell)])));
+    const stored=lines.slice(1,-1).map(line=>line.split('\t').map(decode));
+    // The documented reading rule: a blank cell takes the value in the first passage row.
+    const rows=stored.map(cells=>Object.fromEntries(columns.map((name,index)=>[name,name==='text'?cells[index]:cells[index]||stored[0][index]])));
     assert.deepEqual(rows.map(row=>row.passage_id),bundle.structure.segment_ids);
     for(const row of rows){
       assert.equal(row.edition_id,edition.id);assert.equal(row.author,bundle.work.author);assert.equal(row.translator,edition.credits.translator??'');
@@ -133,5 +135,20 @@ test('standalone TSV preserves attribution, rights and every canonical passage',
       assert.equal(row.content_sha256,hash(fs.readFileSync(edition.content_path)));
       assert.equal(row.text,bundle.segments[row.passage_id]);
     }
+  }
+});
+
+test('TSV states edition details once and keeps identity, credit, licence and review status on every passage',()=>{
+  const corpus=loadCorpus(),everyRow=['work_id','edition_id','language','author','translator','review_status','license','passage_id','text','canonical_url'];
+  for(const edition of publicEditions(corpus)){
+    const bundle=editionBundle(corpus,edition),lines=tabSeparated(bundle).split('\n').slice(0,-1).map(line=>line.split('\t'));
+    const [columns,first,...later]=lines;
+    assert.ok(lines.every(cells=>cells.length===columns.length),'Every row must have every column: '+edition.id);
+    for(const name of ['title','content_sha256','rights_basis','source_citation'])assert.ok(first[columns.indexOf(name)],'First row must state '+name+': '+edition.id);
+    for(const cells of later)columns.forEach((name,index)=>{
+      if(!everyRow.includes(name))assert.equal(cells[index],'',name+' must not repeat after the first row: '+edition.id);
+      else if(name!=='text'&&name!=='passage_id')assert.equal(cells[index],first[index],name+' must be on every row: '+edition.id);
+    });
+    for(const name of everyRow.filter(name=>name!=='text'&&name!=='translator'))assert.ok(first[columns.indexOf(name)],name+' must never be blank: '+edition.id);
   }
 });

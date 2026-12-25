@@ -61,3 +61,7 @@ Explain the defect or reader benefit, source evidence, changed passages and vali
 Public downloads contain eligible published editions. The separate editorial archive includes labelled drafts and review history under their actual per-edition rights; the archive itself grants no blanket content license. See [Preservation](docs/PRESERVATION.md) before redistribution.
 
 Prefer complete, reviewable contributions whose source, assessment and rights can be inspected.
+
+## Search and AI visibility
+
+Follow [the rules for every public page](docs/SEO.md#rules-for-every-public-page) when changing titles, summaries, metadata or page structure. Visibility never justifies a stronger claim or a weaker publication check.
